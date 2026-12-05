@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>你在相处中适合什么身份 · 25题测试</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --ink: #1e1b18;
+    --ink-soft: #5f584f;
+    --ink-faint: #9b9188;
+    --line: #e9e2d8;
+    --paper: #ffffff;
+    --accent: #d1683c;
+    --accent-soft: #f7e6dc;
+    --accent-deep: #b04f2a;
+    --teal: #3d6b63;
+  }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+    color: var(--ink);
+    background: #f6f2ec;
+    background-image:
+      radial-gradient(circle at 8% 12%, rgba(209, 104, 60, 0.10), transparent 40%),
+      radial-gradient(circle at 92% 88%, rgba(61, 107, 99, 0.08), transparent 42%),
+      radial-gradient(circle at 50% -10%, rgba(255, 255, 255, 0.9), transparent 60%);
+    background-attachment: fixed;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 18px;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .app-wrapper {
+    width: 100%;
+    max-width: 900px;
+    background: rgba(255, 255, 255, 0.82);
+    -webkit-backdrop-filter: blur(18px) saturate(1.1);
+    backdrop-filter: blur(18px) saturate(1.1);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 32px;
+    padding: 44px 48px 40px;
+    box-shadow:
+      0 40px 80px -32px rgba(50, 40, 30, 0.22),
+      0 10px 28px -18px rgba(50, 40, 30, 0.12),
+      inset 0 1px 0 #ffffff;
+  }
+
+  /* ==================== 封面 ==================== */
+  .cover {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 36px;
+    align-items: center;
+    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  .cover-visual {
+    position: relative;
+  }
+
+  .cover-visual svg {
+    width: 100%;
+    display: block;
+    filter: drop-shadow(0 20px 40px rgba(209, 104, 60, 0.15));
+  }
+
+  /* 插画浮动动画 */
+  .float-a { animation: floatA 5s ease-in-out infinite; }
+  .float-b { animation: floatB 6s ease-in-out infinite; }
+  .float-c { animation: floatA 4.5s ease-in-out infinite 0.8s; }
+
+  @keyframes floatA {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes floatB {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .cover-content {
+    padding: 6px 0;
+  }
+
+  .cover-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    font-weight: 700;
+    color: var(--accent-deep);
+    background: #fdf1ea;
+    border: 1px solid #f5dccf;
+    padding: 7px 16px;
+    border-radius: 99px;
+    margin-bottom: 20px;
+  }
+
+  .cover-tag::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 3px rgba(209, 104, 60, 0.18);
+  }
+
+  .cover-content h1 {
+    font-size: 2.7rem;
+    font-weight: 800;
+    line-height: 1.18;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+
+  .cover-content h1 em {
+    font-style: normal;
+    color: var(--accent);
+    position: relative;
+    white-space: nowrap;
+  }
+
+  .cover-content h1 em::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 4px;
+    height: 10px;
+    background: rgba(232, 160, 120, 0.35);
+    border-radius: 4px;
+    z-index: -1;
+  }
+
+  .cover-sub {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--ink-soft);
+    margin-bottom: 26px;
+    max-width: 380px;
+  }
+
+  .cover-stats {
+    display: flex;
+    gap: 28px;
+    margin-bottom: 30px;
+  }
+
+  .stat b {
+    display: block;
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+
+  .stat span {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--ink-faint);
+    margin-top: 6px;
+    letter-spacing: 0.06em;
+  }
+
+  .start-btn {
+    font-family: inherit;
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 17px 40px;
+    border-radius: 99px;
+    border: none;
+    background: linear-gradient(135deg, #d1683c, #b04f2a);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 16px 30px -14px rgba(176, 79, 42, 0.75);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .start-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 22px 38px -14px rgba(176, 79, 42, 0.85);
+  }
+
+  .start-btn:active {
+    transform: translateY(0);
+  }
+
+  .start-btn span {
+    transition: transform 0.2s ease;
+  }
+
+  .start-btn:hover span {
+    transform: translateX(4px);
+  }
+
+  /* ==================== 测试题 ==================== */
+  .eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+
+  .subhead {
+    margin-top: 12px;
+    font-size: 0.98rem;
+    color: var(--ink-soft);
+    letter-spacing: 0.01em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .subhead::before {
+    content: "";
+    width: 22px;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .progress-area {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin: 30px 0 24px;
+  }
+
+  .progress-bar-bg {
+    flex: 1;
+    height: 8px;
+    background: #efe8df;
+    border-radius: 99px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #e08a5f, #d1683c);
+    border-radius: 99px;
+    transition: width 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 12px rgba(209, 104, 60, 0.35);
+  }
+
+  .step-count {
+    font-size: 0.82rem;
+    letter-spacing: 0.12em;
+    color: var(--ink-faint);
+    white-space: nowrap;
+    font-weight: 500;
+  }
+
+  .step-count b {
+    color: var(--ink);
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+
+  .question-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 34px 36px 30px;
+    box-shadow: 0 20px 40px -28px rgba(50, 40, 30, 0.28);
+    animation: rise 0.4s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-index {
+    font-size: 0.7rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .question-text {
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--ink);
+    margin-bottom: 24px;
+    letter-spacing: -0.01em;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    text-align: left;
+    padding: 16px 18px;
+    background: #fdfcf9;
+    border: 1.5px solid #eee7dc;
+    border-radius: 16px;
+    font-family: inherit;
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: var(--ink);
+    cursor: pointer;
+    transition: border-color 0.16s ease, background 0.16s ease,
+                transform 0.16s ease, box-shadow 0.16s ease;
+  }
+
+  .option-btn:hover {
+    border-color: #e0b396;
+    background: #fff9f5;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px -16px rgba(209, 104, 60, 0.4);
+  }
+
+  .option-btn.selected {
+    border-color: var(--accent);
+    background: linear-gradient(180deg, #fff9f5, #fdf0e8);
+    box-shadow: 0 0 0 3px rgba(209, 104, 60, 0.12);
+  }
+
+  .option-letter {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #fff;
+    border: 1.5px solid #e5ddd2;
+    font-size: 0.82rem;
+    font-weight: 800;
+    color: var(--accent);
+    transition: all 0.16s ease;
+    margin-top: 1px;
+  }
+
+  .option-btn.selected .option-letter {
+    background: linear-gradient(135deg, #d1683c, #b04f2a);
+    border-color: #b04f2a;
+    color: #fff;
+    box-shadow: 0 4px 10px -4px rgba(176, 79, 42, 0.6);
+  }
+
+  .nav-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+  }
+
+  .btn {
+    font-family: inherit;
+    font-size: 0.96rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    border-radius: 99px;
+    padding: 15px 32px;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .btn-ghost {
+    flex: 0 0 auto;
+    background: transparent;
+    border-color: var(--line);
+    color: var(--ink-soft);
+  }
+
+  .btn-ghost:hover:not(:disabled) {
+    border-color: #d8cbbc;
+    background: #faf7f2;
+    color: var(--ink);
+  }
+
+  .btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+  /* ==================== 结果页 ==================== */
+  .result-section {
+    text-align: center;
+    padding: 16px 6px 8px;
+    animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.3, 1);
+  }
+
+  .result-label {
+    display: inline-block;
+    font-size: 0.68rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid #f0d9cc;
+    background: #fffaf7;
+    padding: 8px 22px;
+    border-radius: 99px;
+    margin-bottom: 28px;
+    font-weight: 700;
+  }
+
+  .result-place {
+    font-size: 3.4rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #b04f2a 0%, #d1683c 50%, #e8a078 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .result-divider {
+    width: 50px;
+    height: 3px;
+    margin: 0 auto 26px;
+    background: var(--accent);
+    opacity: 0.5;
+    border-radius: 3px;
+  }
+
+  .result-desc {
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.08rem;
+    line-height: 1.9;
+    color: #4a4038;
+    letter-spacing: 0.01em;
+    padding: 0 8px;
+  }
+
+  .result-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    justify-content: center;
+    margin: 30px 0 34px;
+  }
+
+  .meta-chip {
+    padding: 8px 22px;
+    border-radius: 99px;
+    background: #fff;
+    border: 1px solid var(--line);
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ink-soft);
+    letter-spacing: 0.03em;
+  }
+
+  .restart-btn {
+    font-family: inherit;
+    font-size: 0.98rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    padding: 15px 42px;
+    border-radius: 99px;
+    border: none;
+    background: linear-gradient(135deg, #d1683c, #b04f2a);
+    color: #fff;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    box-shadow: 0 14px 26px -14px rgba(176, 79, 42, 0.7);
+  }
+
+  .restart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 20px 32px -14px rgba(176, 79, 42, 0.8);
+  }
+
+  .small-note {
+    margin-top: 24px;
+    font-size: 0.8rem;
+    letter-spacing: 0.05em;
+    color: var(--ink-faint);
+  }
+
+  /* ==================== 响应式 ==================== */
+  @media (max-width: 720px) {
+    .cover {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+    .cover-visual {
+      max-width: 300px;
+      margin: 0 auto;
+    }
+    .cover-content {
+      text-align: center;
+    }
+    .cover-tag {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cover-content h1 {
+      font-size: 2rem;
+    }
+    .cover-sub {
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .cover-stats {
+      justify-content: center;
+    }
+    .start-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 14px 12px; }
+    .app-wrapper { padding: 28px 20px; border-radius: 26px; }
+    h1 { font-size: 1.65rem; }
+    .subhead { font-size: 0.88rem; }
+    .progress-area { margin: 24px 0 20px; gap: 14px; }
+    .question-card { padding: 24px 18px 22px; border-radius: 20px; }
+    .question-text { font-size: 1.2rem; margin-bottom: 18px; }
+    .options-grid { gap: 9px; }
+    .option-btn { padding: 14px 15px; font-size: 0.92rem; border-radius: 14px; }
+    .nav-buttons { flex-direction: column-reverse; gap: 9px; }
+    .btn { padding: 14px 24px; width: 100%; }
+    .result-place { font-size: 2.3rem; }
+    .result-desc { font-size: 0.98rem; line-height: 1.8; }
+    .restart-btn { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<div class="app-wrapper" id="app"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ==================== 6种身份 ==================== */
+  const identities = [
+    {
+      id: "partner",
+      name: "高效搭档",
+      desc: "你是那种「有事说事、没事不打扰」的人。跟你合作很省心——目标清晰、分工明确、不拖泥带水。你不喜欢把时间浪费在无效社交上，但在关键时刻，你永远是那个能把事情推进下去的人。",
+      tags: ["高效", "靠谱", "目标导向", "省心"]
+    },
+    {
+      id: "chatter",
+      name: "闲聊搭子",
+      desc: "你是群聊里永远不会让话掉在地上的人。跟你聊天没有压力，什么都能聊两句——八卦、日常、废话、梗，你都能接住。你不是最深刻的那个，但你是最让人放松的那个。",
+      tags: ["有趣", "轻松", "会聊天", "不冷场"]
+    },
+    {
+      id: "listener",
+      name: "情绪树洞",
+      desc: "你是那种让人忍不住想倾诉的人。你耐心、温柔、不评判，朋友难过时第一个想到的就是你。你未必会给很多建议，但你的存在本身，就是最好的安慰。",
+      tags: ["倾听", "温柔", "治愈", "安全感"]
+    },
+    {
+      id: "vibe",
+      name: "氛围担当",
+      desc: "有你在的地方就不会冷场。你擅长调节气氛、制造笑点、化解尴尬。聚会里你是那个让大家开心的人，但有时候你也会累——毕竟一直在发光，也需要有人给你充电。",
+      tags: ["活跃", "有趣", "会带节奏", "发光体"]
+    },
+    {
+      id: "advisor",
+      name: "靠谱军师",
+      desc: "你是朋友遇到难题时第一个想找的人。你理性、清醒、看问题准，给的建议往往一针见血。你不一定天天在线，但只要你开口，大家都会认真听。",
+      tags: ["理性", "清醒", "会分析", "靠谱"]
+    },
+    {
+      id: "soulmate",
+      name: "灵魂玩伴",
+      desc: "你是那种「频率对上了就能聊一整夜」的人。你不需要刻意维系关系，但一旦遇到同频的人，你们能一起疯、一起闹、一起做很多无聊但快乐的事。你是很多人心里那个「特别的存在」。",
+      tags: ["同频", "默契", "有趣", "特别"]
+    }
+  ];
+
+  /* ==================== 25 道问题 ==================== */
+  const questions = [
+    {
+      q: "朋友突然找你，你第一反应是？",
+      options: [
+        { text: "直接问「怎么了，需要我做什么」", scores: { partner: 3, advisor: 1 } },
+        { text: "先聊两句，看看对方心情怎么样", scores: { chatter: 2, listener: 2 } },
+        { text: "先听对方说，不着急给建议", scores: { listener: 3, advisor: 1 } },
+        { text: "发个搞笑表情包，先把气氛搞起来", scores: { vibe: 3, chatter: 1 } }
+      ]
+    },
+    {
+      q: "你在群里通常是什么角色？",
+      options: [
+        { text: "负责推进事情、确认信息的人", scores: { partner: 3, advisor: 1 } },
+        { text: "什么都能聊两句，不让话掉地上", scores: { chatter: 3, vibe: 1 } },
+        { text: "看大家聊，偶尔冒泡说句关键的", scores: { advisor: 3, listener: 1 } },
+        { text: "气氛组，负责搞笑和接梗", scores: { vibe: 3, chatter: 1 } }
+      ]
+    },
+    {
+      q: "朋友难过时，你更倾向于？",
+      options: [
+        { text: "帮对方分析问题，给具体建议", scores: { advisor: 3, partner: 1 } },
+        { text: "安静听着，让对方把情绪倒出来", scores: { listener: 3, advisor: 0 } },
+        { text: "带对方出去吃顿好的，转移注意力", scores: { vibe: 2, chatter: 2 } },
+        { text: "陪对方做点开心的事，不多问", scores: { soulmate: 2, vibe: 2 } }
+      ]
+    },
+    {
+      q: "你更喜欢哪种相处方式？",
+      options: [
+        { text: "有事说事，高效沟通，不绕弯子", scores: { partner: 3, advisor: 1 } },
+        { text: "随便聊，想到什么说什么", scores: { chatter: 3, soulmate: 1 } },
+        { text: "深聊，聊到彼此心里去", scores: { listener: 2, soulmate: 3 } },
+        { text: "一起玩，一起闹，开心最重要", scores: { vibe: 3, soulmate: 2 } }
+      ]
+    },
+    {
+      q: "朋友遇到选择困难时，你会？",
+      options: [
+        { text: "列出利弊，帮对方做决定", scores: { advisor: 3, partner: 1 } },
+        { text: "听对方纠结，陪着一起吐槽", scores: { listener: 2, chatter: 2 } },
+        { text: "说「选哪个都行，我陪你」", scores: { soulmate: 3, listener: 1 } },
+        { text: "开个玩笑，让气氛轻松一点", scores: { vibe: 2, chatter: 2 } }
+      ]
+    },
+    {
+      q: "你更愿意和什么样的人待在一起？",
+      options: [
+        { text: "目标清晰、做事靠谱的人", scores: { partner: 3, advisor: 1 } },
+        { text: "什么都能聊、不冷场的人", scores: { chatter: 3, vibe: 1 } },
+        { text: "能听你说话、懂你情绪的人", scores: { listener: 3, soulmate: 1 } },
+        { text: "频率对得上、能一起玩的人", scores: { soulmate: 3, vibe: 2 } }
+      ]
+    },
+    {
+      q: "别人夸你时，最常夸你什么？",
+      options: [
+        { text: "「跟你合作真省心」", scores: { partner: 3, advisor: 1 } },
+        { text: "「跟你聊天真有意思」", scores: { chatter: 3, vibe: 1 } },
+        { text: "「跟你说话很舒服」", scores: { listener: 3, soulmate: 1 } },
+        { text: "「有你在就不怕冷场」", scores: { vibe: 3, chatter: 1 } }
+      ]
+    },
+    {
+      q: "你更享受哪种时刻？",
+      options: [
+        { text: "事情顺利推进、一切按计划完成", scores: { partner: 3, advisor: 2 } },
+        { text: "和朋友闲聊到深夜，什么都聊", scores: { chatter: 3, soulmate: 1 } },
+        { text: "有人对你说「谢谢你听我说」", scores: { listener: 3, soulmate: 1 } },
+        { text: "一群人一起笑到肚子疼", scores: { vibe: 3, soulmate: 2 } }
+      ]
+    },
+    {
+      q: "如果朋友好几天没找你，你会？",
+      options: [
+        { text: "不主动找，觉得有事自然会联系", scores: { partner: 3, advisor: 1 } },
+        { text: "发个表情包或者段子，试探一下", scores: { chatter: 3, vibe: 1 } },
+        { text: "问一句「最近还好吗」，有点担心", scores: { listener: 3, soulmate: 1 } },
+        { text: "直接约出来玩，见面再说", scores: { vibe: 2, soulmate: 3 } }
+      ]
+    },
+    {
+      q: "你希望自己在关系里是？",
+      options: [
+        { text: "那个能把事情搞定的人", scores: { partner: 3, advisor: 1 } },
+        { text: "那个让人开心的人", scores: { chatter: 2, vibe: 3 } },
+        { text: "那个让人安心的人", scores: { listener: 3, soulmate: 1 } },
+        { text: "那个最懂对方的人", scores: { soulmate: 3, listener: 1 } }
+      ]
+    },
+    {
+      q: "朋友约你出去玩，你通常？",
+      options: [
+        { text: "先确认时间地点，安排清楚再出门", scores: { partner: 3, advisor: 1 } },
+        { text: "随便，去哪都行，开心就好", scores: { chatter: 2, vibe: 2 } },
+        { text: "看对方想去哪，配合就好", scores: { listener: 2, soulmate: 2 } },
+        { text: "主动提议，想带大家玩点新鲜的", scores: { vibe: 3, soulmate: 1 } }
+      ]
+    },
+    {
+      q: "你更难忍受朋友的哪种行为？",
+      options: [
+        { text: "不靠谱，说好的事总变卦", scores: { partner: 3, advisor: 1 } },
+        { text: "太闷，聊什么都接不住", scores: { chatter: 3, vibe: 1 } },
+        { text: "只顾自己说，从来不倾听", scores: { listener: 3, soulmate: 1 } },
+        { text: "太较真，开不起玩笑", scores: { vibe: 3, chatter: 1 } }
+      ]
+    },
+    {
+      q: "你会怎么安慰一个刚失恋的朋友？",
+      options: [
+        { text: "帮对方分析这段关系的问题在哪", scores: { advisor: 3, partner: 1 } },
+        { text: "陪对方骂前任，骂到解气", scores: { chatter: 2, vibe: 2 } },
+        { text: "安静陪着，想哭就陪着哭", scores: { listener: 3, soulmate: 1 } },
+        { text: "拉对方出门，用新鲜事填满时间", scores: { vibe: 3, soulmate: 2 } }
+      ]
+    },
+    {
+      q: "你更喜欢的社交场合是？",
+      options: [
+        { text: "小范围、有明确目的的聚会", scores: { partner: 3, advisor: 1 } },
+        { text: "随便聊、轻松自在的场合", scores: { chatter: 3, listener: 1 } },
+        { text: "两三个人深聊的安静场合", scores: { listener: 3, soulmate: 1 } },
+        { text: "热闹、有游戏有笑声的场合", scores: { vibe: 3, soulmate: 2 } }
+      ]
+    },
+    {
+      q: "朋友向你借钱，你会？",
+      options: [
+        { text: "先问清楚用途和还款计划", scores: { advisor: 3, partner: 2 } },
+        { text: "能借就借，朋友之间不用想太多", scores: { soulmate: 2, vibe: 1 } },
+        { text: "看关系深浅，再决定借多少", scores: { listener: 2, advisor: 1 } },
+        { text: "直接借，但心里会记着", scores: { chatter: 1, soulmate: 2 } }
+      ]
+    },
+    {
+      q: "你更看重朋友的？",
+      options: [
+        { text: "靠谱、守时、说到做到", scores: { partner: 3, advisor: 1 } },
+        { text: "有趣、会聊、不无聊", scores: { chatter: 3, vibe: 1 } },
+        { text: "真诚、愿意听你说话", scores: { listener: 3, soulmate: 1 } },
+        { text: "同频、能玩到一块去", scores: { soulmate: 3, vibe: 2 } }
+      ]
+    },
+    {
+      q: "你在朋友眼里更像？",
+      options: [
+        { text: "那个总能给出靠谱建议的人", scores: { advisor: 3, partner: 1 } },
+        { text: "那个永远有话题聊的人", scores: { chatter: 3, vibe: 1 } },
+        { text: "那个可以放心倾诉的人", scores: { listener: 3, soulmate: 1 } },
+        { text: "那个一出现就热闹的人", scores: { vibe: 3, chatter: 1 } }
+      ]
+    },
+    {
+      q: "如果朋友做了让你不舒服的事，你会？",
+      options: [
+        { text: "直接说出来，把问题讲清楚", scores: { partner: 3, advisor: 1 } },
+        { text: "半开玩笑地提一句，不想太严肃", scores: { chatter: 2, vibe: 2 } },
+        { text: "先忍着，等自己消化得差不多了再说", scores: { listener: 3, soulmate: 1 } },
+        { text: "不太计较，过两天就忘了", scores: { soulmate: 2, vibe: 2 } }
+      ]
+    },
+    {
+      q: "你更愿意把时间花在？",
+      options: [
+        { text: "做正事、推进目标", scores: { partner: 3, advisor: 1 } },
+        { text: "和朋友闲聊、刷手机", scores: { chatter: 3, vibe: 1 } },
+        { text: "陪重要的人，安静待着", scores: { listener: 2, soulmate: 3 } },
+        { text: "出去玩、体验新鲜事", scores: { vibe: 3, soulmate: 2 } }
+      ]
+    },
+    {
+      q: "朋友说「我最近好累」，你会？",
+      options: [
+        { text: "帮对方梳理一下最近的事，看看怎么减负", scores: { advisor: 3, partner: 1 } },
+        { text: "发一堆搞笑视频，让对方放松一下", scores: { vibe: 3, chatter: 1 } },
+        { text: "说「我在，你想说就说」", scores: { listener: 3, soulmate: 1 } },
+        { text: "约出来吃顿好的，边吃边聊", scores: { chatter: 2, soulmate: 2 } }
+      ]
+    },
+    {
+      q: "你觉得自己在关系里更偏向？",
+      options: [
+        { text: "解决问题的人", scores: { partner: 3, advisor: 1 } },
+        { text: "制造快乐的人", scores: { chatter: 2, vibe: 3 } },
+        { text: "接住情绪的人", scores: { listener: 3, soulmate: 1 } },
+        { text: "懂对方的人", scores: { soulmate: 3, listener: 1 } }
+      ]
+    },
+    {
+      q: "朋友做了个重要决定，你更可能？",
+      options: [
+        { text: "帮对方复盘利弊，确认没漏掉什么", scores: { advisor: 3, partner: 1 } },
+        { text: "支持就完了，想那么多干嘛", scores: { chatter: 2, vibe: 2 } },
+        { text: "问对方「你自己真正想要什么」", scores: { listener: 3, soulmate: 1 } },
+        { text: "说「不管怎样我都站你这边」", scores: { soulmate: 3, listener: 1 } }
+      ]
+    },
+    {
+      q: "你更享受哪种聊天？",
+      options: [
+        { text: "有信息量的，能学到东西的", scores: { advisor: 3, partner: 1 } },
+        { text: "轻松搞笑的，没营养但开心", scores: { chatter: 3, vibe: 2 } },
+        { text: "走心的，聊到深夜那种", scores: { listener: 2, soulmate: 3 } },
+        { text: "天马行空的，什么都聊", scores: { soulmate: 2, chatter: 2 } }
+      ]
+    },
+    {
+      q: "朋友很久没联系，突然找你帮忙，你会？",
+      options: [
+        { text: "先问清楚什么事，能帮就帮", scores: { partner: 3, advisor: 1 } },
+        { text: "先寒暄两句，聊聊近况再说", scores: { chatter: 3, vibe: 1 } },
+        { text: "有点失落，但还是会帮", scores: { listener: 2, soulmate: 2 } },
+        { text: "看心情，关系好就帮", scores: { soulmate: 2, vibe: 1 } }
+      ]
+    },
+    {
+      q: "你希望朋友怎么形容你？",
+      options: [
+        { text: "「有事找他，准没错」", scores: { partner: 3, advisor: 1 } },
+        { text: "「跟他聊天真开心」", scores: { chatter: 3, vibe: 1 } },
+        { text: "「他懂我」", scores: { listener: 2, soulmate: 3 } },
+        { text: "「有他在，就有意思」", scores: { vibe: 3, soulmate: 1 } }
+      ]
+    },
+    {
+      q: "最后一题：你最想成为哪种存在？",
+      options: [
+        { text: "让人放心的人", scores: { partner: 3, advisor: 1 } },
+        { text: "让人开心的人", scores: { chatter: 2, vibe: 3 } },
+        { text: "让人安心的人", scores: { listener: 3, soulmate: 1 } },
+        { text: "让人忘不掉的人", scores: { soulmate: 3, vibe: 1 } }
+      ]
+    }
+  ];
+
+  const LETTERS = ["A", "B", "C", "D"];
+  const TOTAL = questions.length;
+
+  let phase = "cover"; // cover | question | result
+  let currentIndex = 0;
+  let answers = new Array(TOTAL).fill(null);
+  let scores = {};
+  let autoJumpTimer = null;
+
+  const app = document.getElementById("app");
+
+  /* ==================== 封面插画 ==================== */
+  function renderCover() {
+    app.innerHTML =
+      '<div class="cover">' +
+        '<div class="cover-visual">' +
+          '<svg viewBox="0 0 420 420" fill="none" xmlns="http://www.w3.org/2000/svg">' +
+            // 背景大圆
+            '<circle cx="210" cy="210" r="178" fill="#FDF0E8"/>' +
+            '<circle cx="210" cy="210" r="178" stroke="#F5DCC9" stroke-width="1.5" stroke-dasharray="4 9"/>' +
+
+            // 装饰星星
+            '<path d="M72 118 l5 14 14 5 -14 5 -5 14 -5 -14 -14 -5 14 -5 z" fill="#E8A078" opacity="0.75"/>' +
+            '<path d="M350 292 l4 11 11 4 -11 4 -4 11 -4 -11 -11 -4 11 -4 z" fill="#5B8A80" opacity="0.55"/>' +
+
+            // 左侧对话气泡
+            '<g class="float-a">' +
+              '<rect x="46" y="84" width="80" height="48" rx="15" fill="#fff" stroke="#F0D9CC" stroke-width="1.5"/>' +
+              '<path d="M74 131 l8 15 7 -15 z" fill="#fff" stroke="#F0D9CC" stroke-width="1.5" stroke-linejoin="round"/>' +
+              '<circle cx="70" cy="108" r="3.6" fill="#D1683C"/>' +
+              '<circle cx="86" cy="108" r="3.6" fill="#D1683C"/>' +
+              '<circle cx="102" cy="108" r="3.6" fill="#D1683C"/>' +
+            '</g>' +
+
+            // 右侧爱心
+            '<g class="float-c">' +
+              '<path d="M322 90 c-7 -13 -26 -8 -26 7 c0 13 26 28 26 28 s26 -15 26 -28 c0 -15 -19 -20 -26 -7 z" fill="#E88A6A" opacity="0.92"/>' +
+            '</g>' +
+
+            // 地面阴影
+            '<ellipse cx="210" cy="312" rx="148" ry="12" fill="#F5DCC9" opacity="0.65"/>' +
+
+            // 左边人物
+            '<g class="float-b">' +
+              '<circle cx="132" cy="196" r="34" fill="#F0B89A"/>' +
+              '<path d="M90 280 Q132 234 174 280 L174 302 L90 302 Z" fill="#F0B89A"/>' +
+              '<circle cx="121" cy="193" r="3.6" fill="#5F4338"/>' +
+              '<circle cx="143" cy="193" r="3.6" fill="#5F4338"/>' +
+              '<path d="M123 206 Q132 213 141 206" stroke="#5F4338" stroke-width="2.6" stroke-linecap="round"/>' +
+            '</g>' +
+
+            // 中间人物（高）
+            '<g class="float-a">' +
+              '<circle cx="210" cy="158" r="41" fill="#D1683C"/>' +
+              '<path d="M158 262 Q210 202 262 262 L262 302 L158 302 Z" fill="#D1683C"/>' +
+              '<circle cx="196" cy="154" r="4.2" fill="#fff"/>' +
+              '<circle cx="224" cy="154" r="4.2" fill="#fff"/>' +
+              '<path d="M198 171 Q210 181 222 171" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/>' +
+            '</g>' +
+
+            // 右边人物
+            '<g class="float-b">' +
+              '<circle cx="288" cy="196" r="34" fill="#5B8A80"/>' +
+              '<path d="M246 280 Q288 234 330 280 L330 302 L246 302 Z" fill="#5B8A80"/>' +
+              '<circle cx="277" cy="193" r="3.6" fill="#fff"/>' +
+              '<circle cx="299" cy="193" r="3.6" fill="#fff"/>' +
+              '<path d="M279 206 Q288 213 297 206" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>' +
+            '</g>' +
+
+            // 小星星点缀
+            '<circle cx="300" cy="120" r="3" fill="#E8A078"/>' +
+            '<circle cx="120" cy="300" r="3" fill="#5B8A80" opacity="0.6"/>' +
+            '<circle cx="330" cy="240" r="2.5" fill="#D1683C" opacity="0.6"/>' +
+          '</svg>' +
+        '</div>' +
+
+        '<div class="cover-content">' +
+          '<div class="cover-tag">关系身份测试</div>' +
+          '<h1>你在相处中<br>适合什么<em>身份</em>？</h1>' +
+          '<p class="cover-sub">25 个问题，看看你在关系里天然是哪一种角色。是高效搭档、闲聊搭子，还是情绪树洞？</p>' +
+          '<div class="cover-stats">' +
+            '<div class="stat"><b>25</b><span>道题</span></div>' +
+            '<div class="stat"><b>6</b><span>种身份</span></div>' +
+            '<div class="stat"><b>3</b><span>分钟</span></div>' +
+          '</div>' +
+          '<button class="start-btn" id="startBtn" type="button">开始测试 <span>→</span></button>' +
+        '</div>' +
+      '</div>';
+
+    document.getElementById("startBtn").addEventListener("click", function () {
+      phase = "question";
+      currentIndex = 0;
+      answers = new Array(TOTAL).fill(null);
+      resetScores();
+      render();
+    });
+  }
+
+  function resetScores() {
+    scores = {};
+    identities.forEach(function (i) { scores[i.id] = 0; });
+  }
+
+  function computeScores() {
+    const next = {};
+    identities.forEach(function (i) { next[i.id] = 0; });
+    answers.forEach(function (optIndex, qIndex) {
+      if (optIndex === null) return;
+      const option = questions[qIndex].options[optIndex];
+      if (!option || !option.scores) return;
+      Object.keys(option.scores).forEach(function (key) {
+        if (next[key] !== undefined) {
+          next[key] += option.scores[key];
+        }
+      });
+    });
+    scores = next;
+  }
+
+  function getTopIdentity() {
+    let max = -Infinity;
+    let top = "partner";
+    Object.keys(scores).forEach(function (key) {
+      if (scores[key] > max) {
+        max = scores[key];
+        top = key;
+      }
+    });
+    return identities.find(function (i) { return i.id === top; });
+  }
+
+  function renderQuestion() {
+    if (autoJumpTimer) {
+      clearTimeout(autoJumpTimer);
+      autoJumpTimer = null;
+    }
+
+    const question = questions[currentIndex];
+    const selected = answers[currentIndex];
+    const progress = ((currentIndex + 1) / TOTAL) * 100;
+    const isFirst = currentIndex === 0;
+
+    const optionsHtml = question.options.map(function (option, index) {
+      const activeClass = selected === index ? " selected" : "";
+      return (
+        '<button type="button" class="option-btn' + activeClass + '" data-index="' + index + '">' +
+          '<span class="option-letter">' + LETTERS[index] + "</span>" +
+          '<span class="option-text">' + option.text + "</span>" +
+        "</button>"
+      );
+    }).join("");
+
+    app.innerHTML =
+      '<div class="eyebrow">Relationship Test</div>' +
+      "<h1>测试你在相处中适合什么身份</h1>" +
+      '<p class="subhead">25 个问题 · 找到你在关系里的天然角色</p>' +
+
+      '<div class="progress-area">' +
+        '<div class="progress-bar-bg"><div class="progress-fill" style="width:' + progress + '%"></div></div>' +
+        '<div class="step-count"><b>' + (currentIndex + 1) + "</b> / " + TOTAL + "</div>" +
+      "</div>" +
+
+      '<div class="question-card">' +
+        '<div class="q-index">Question ' + String(currentIndex + 1).padStart(2, "0") + "</div>" +
+        '<div class="question-text">' + question.q + "</div>" +
+        '<div class="options-grid" id="optionsGrid">' + optionsHtml + "</div>" +
+      "</div>" +
+
+      '<div class="nav-buttons">' +
+        '<button class="btn btn-ghost" id="prevBtn" type="button"' + (isFirst ? " disabled" : "") + ">上一题</button>" +
+      "</div>";
+
+    bindQuestionEvents();
+  }
+
+  function bindQuestionEvents() {
+    const optionButtons = app.querySelectorAll(".option-btn");
+
+    optionButtons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        const optionIndex = Number(button.dataset.index);
+        answers[currentIndex] = optionIndex;
+        computeScores();
+
+        optionButtons.forEach(function (b) { b.classList.remove("selected"); });
+        button.classList.add("selected");
+
+        if (autoJumpTimer) {
+          clearTimeout(autoJumpTimer);
+          autoJumpTimer = null;
+        }
+
+        autoJumpTimer = setTimeout(function () {
+          autoJumpTimer = null;
+
+          if (currentIndex === TOTAL - 1) {
+            phase = "result";
+            render();
+          } else {
+            currentIndex += 1;
+            renderQuestion();
+          }
+        }, 240);
+      });
+    });
+
+    const prevBtn = document.getElementById("prevBtn");
+    if (prevBtn) {
+      prevBtn.addEventListener("click", function () {
+        if (autoJumpTimer) {
+          clearTimeout(autoJumpTimer);
+          autoJumpTimer = null;
+        }
+        if (currentIndex > 0) {
+          currentIndex -= 1;
+          renderQuestion();
+        }
+      });
+    }
+  }
+
+  function renderResult() {
+    computeScores();
+    const identity = getTopIdentity();
+
+    const tagsHtml = identity.tags.map(function (tag) {
+      return '<span class="meta-chip">' + tag + "</span>";
+    }).join("");
+
+    app.innerHTML =
+      '<div class="result-section">' +
+        '<div class="result-label">你在关系里的身份</div>' +
+        '<div class="result-place">' + identity.name + "</div>" +
+        '<div class="result-divider"></div>' +
+        '<p class="result-desc">' + identity.desc + "</p>" +
+        '<div class="result-meta">' + tagsHtml + "</div>" +
+        '<button class="restart-btn" id="restartBtn" type="button">重新测试</button>' +
+        '<p class="small-note">基于 25 项相处细节 · 仅供参考与娱乐</p>' +
+      "</div>";
+
+    document.getElementById("restartBtn").addEventListener("click", function () {
+      phase = "cover";
+      currentIndex = 0;
+      answers = new Array(TOTAL).fill(null);
+      resetScores();
+      if (autoJumpTimer) {
+        clearTimeout(autoJumpTimer);
+        autoJumpTimer = null;
+      }
+      render();
+    });
+  }
+
+  function render() {
+    if (autoJumpTimer) {
+      clearTimeout(autoJumpTimer);
+      autoJumpTimer = null;
+    }
+    if (phase === "cover") renderCover();
+    else if (phase === "question") renderQuestion();
+    else if (phase === "result") renderResult();
+  }
+
+  function init() {
+    phase = "cover";
+    currentIndex = 0;
+    answers = new Array(TOTAL).fill(null);
+    resetScores();
+    render();
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
